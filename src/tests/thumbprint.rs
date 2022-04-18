@@ -32,6 +32,14 @@ fn ec_thumbprint() {
 }
 
 #[test]
+fn p384_thumbprint() {
+    let jwk = JsonWebKey::from_str(P384_JWK_FIXTURE).unwrap();
+    let expected = "I70JrSE2NMKW70R0Sr_lncTvemPNMmweNtIDNn-bPxk";
+    assert_eq!(jwk.key.thumbprint(), expected);
+    assert_eq!(jwk.key.to_public().unwrap().thumbprint(), expected);
+}
+
+#[test]
 fn symmetric_thumbprint() {
     let jwk = JsonWebKey::from_str(OCT_JWK_FIXTURE).unwrap();
     assert_eq!(

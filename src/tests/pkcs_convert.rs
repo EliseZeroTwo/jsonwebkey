@@ -74,3 +74,79 @@ fn oct_to_public() {
     let jwk = JsonWebKey::from_str(OCT_JWK_FIXTURE).unwrap();
     assert!(jwk.key.to_public().is_none());
 }
+
+#[test]
+fn p384_private_to_pem() {
+    let jwk = JsonWebKey::from_str(P384_JWK_FIXTURE).unwrap();
+    #[rustfmt::skip]
+    assert_eq!(
+        jwk.key.to_pem(),
+"-----BEGIN PRIVATE KEY-----
+MIG2AgEAMBAGByqGSM49AgEGBSuBBAAiBIGeMIGbAgEBBDCrOnzYH134I6AJ82n6
+7fc9gByCCSCgLmfdSfFz7KGJrAp2sNJXDrk3CqCxxADE0jehZANiAATdV2s9OTt6
+yHVOZCoTQs2zBBVjWQYIPR2fGFo9zoSL2ddIJRB/jqUtSheDTTNZg8zPc/wEweAN
+f3CJWQz5xNTTOP83y6KN3WE+HNcLhNJ/4WB4y8/tBSoRgiYCgRoYyRk=
+-----END PRIVATE KEY-----
+"
+    );
+}
+
+#[test]
+fn p384_public_to_pem() {
+    let jwk = JsonWebKey::from_str(P384_JWK_FIXTURE).unwrap();
+    #[rustfmt::skip]
+    assert_eq!(
+        jwk.key.to_public().unwrap().to_pem(),
+"-----BEGIN PUBLIC KEY-----
+MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE3VdrPTk7esh1TmQqE0LNswQVY1kGCD0d
+nxhaPc6Ei9nXSCUQf46lLUoXg00zWYPMz3P8BMHgDX9wiVkM+cTU0zj/N8uijd1h
+PhzXC4TSf+FgeMvP7QUqEYImAoEaGMkZ
+-----END PUBLIC KEY-----
+"
+    );
+}
+
+#[test]
+fn rs256_private_to_encoding_key_via_pem() {
+    let jwk = JsonWebKey::from_str(RSA_JWK_FIXTURE).unwrap();
+    let pem = jwk.key.to_pem();
+
+    jsonwebtoken::EncodingKey::from_rsa_pem(pem.as_bytes()).unwrap();
+}
+
+#[test]
+fn rs256_public_to_decoding_key_via_pem() {
+    let jwk = JsonWebKey::from_str(RSA_JWK_FIXTURE).unwrap();
+    let pem = jwk.key.to_public().unwrap().to_pem();
+    jsonwebtoken::DecodingKey::from_rsa_pem(pem.as_bytes()).unwrap();
+}
+
+#[test]
+fn rs384_private_to_encoding_key_via_pem() {
+    let jwk = JsonWebKey::from_str(RSA384_JWK_FIXTURE).unwrap();
+    let pem = jwk.key.to_pem();
+
+    jsonwebtoken::EncodingKey::from_rsa_pem(pem.as_bytes()).unwrap();
+}
+
+#[test]
+fn rs384_public_to_decoding_key_via_pem() {
+    let jwk = JsonWebKey::from_str(RSA384_JWK_FIXTURE).unwrap();
+    let pem = jwk.key.to_public().unwrap().to_pem();
+    jsonwebtoken::DecodingKey::from_rsa_pem(pem.as_bytes()).unwrap();
+}
+
+#[test]
+fn rs512_private_to_encoding_key_via_pem() {
+    let jwk = JsonWebKey::from_str(RSA512_JWK_FIXTURE).unwrap();
+    let pem = jwk.key.to_pem();
+
+    jsonwebtoken::EncodingKey::from_rsa_pem(pem.as_bytes()).unwrap();
+}
+
+#[test]
+fn rs512_public_to_decoding_key_via_pem() {
+    let jwk = JsonWebKey::from_str(RSA512_JWK_FIXTURE).unwrap();
+    let pem = jwk.key.to_public().unwrap().to_pem();
+    jsonwebtoken::DecodingKey::from_rsa_pem(pem.as_bytes()).unwrap();
+}
